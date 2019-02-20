@@ -288,3 +288,23 @@ java -jar my-blog-3.1.1-SNAPSHOT.jar
 6、新增了启动脚本
 
 sh my-blog.sh start
+
+# 标题：开发环境下运行代码
+# 下载代码
+
+```
+git clone https://github.com/ZHENFENG13/My-Blog.git
+```
+
+# 导入到IDE
+
+此项目为标准的maven工程，确保你已经安装了maven，如果你暂时没有安装docker环境的话，可以参照[非docker环境运行My Blog](https://github.com/ZHENFENG13/My-Blog/wiki/3-%E9%9D%9Edocker%E7%8E%AF%E5%A2%83%E8%BF%90%E8%A1%8CMy-Blog)中提到的点进行修改，即可作为普通的maven项目来运行，如果你已经安装了docker环境，可以通过```sh run.sh```来启动项目。
+
+# 数据库初始化
+
+导入mysql/schema.sql文件到mysql数据库
+
+# 启动项目
+
+启动CoreApplication.java的main函数<br/>
+访问localhost:8080即可
