@@ -164,3 +164,19 @@ docker-compose restart
 默认账密：admin 123456<br/>
 
 mac上运行run.sh脚本时报错,可以参考一下这篇文章：[Docker on Mac上的Remote API 远程控制](https://github.com/ZHENFENG13/My-Blog/wiki/Docker-on-Mac%E4%B8%8A%E7%9A%84Remote-API-%E8%BF%9C%E7%A8%8B%E6%8E%A7%E5%88%B6)
+
+# 标题：基础环境
+
+# 依赖环境
+
+## JDK8（必须）
+在命令行下输入：java -version 进行查看，如果您还没有JDK8环境，请点击[这里](https://www.baidu.com/s?ie=utf-8&f=8&rsv_bp=0&rsv_idx=1&tn=baidu&wd=安装jdk8)
+
+## Maven（必须）
+需要使用Maven进行打包构建
+
+## Mysql（必须）
+数据库
+注意8.0以上版本，需要修改代码驱动类
+
+
