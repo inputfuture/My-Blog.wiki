@@ -63,9 +63,6 @@ spring.datasource.url=jdbc:mysql://mysql:3306/tale?useSSL=false&useUnicode=true&
 
 # 0x04 如何部署My-Blog
 
-# 关于此次#3.1.1更新
-
-收到朋友们的一些反馈，有些朋友对docker可能不是特别熟悉，因此将docker相关的文件放到docker-extension中作为一个组件而不是必要的目录，将整个目录结构优化了一次，想要使用docker相关功能的可以用docker方式部署，但是对于大多数朋友来说，还是习惯于使用jar包部署，考虑至此，重新修改了部分配置文件，使得方式的选择更加灵活。
 
 # 下载项目
 
@@ -109,12 +106,6 @@ myblog
     └── 非docker方式启动脚本
 ```
 
-# 部署方式
-
-有docker启动和jar包启动两种方式，默认为jar包启动。
-
-确认基础环境搭建完成之后，即可进行部署，详见[基础环境](https://github.com/ZHENFENG13/My-Blog/wiki/1.0-%E5%9F%BA%E7%A1%80%E7%8E%AF%E5%A2%83)。
-
 # jar包启动my-blog(默认)
 
 - 导入数据库文件，docker-extension/mysql/schema.sql
@@ -135,31 +126,9 @@ sh -x my-blog.sh start
 后台地址:```http://localhost:8080/admin```<br/>
 默认账密：admin 123456<br/>
 
-# docker启动my-blog(docker)
 
-```
-#进入docker目录
-cd docker-extension
 
-#权限
-chmod +x run.sh
-
-#启动
-sh -x run.sh
-
-#重启
-docker-compose restart
-
-```
-
-启动成功后即可访问<br/>
-首页地址:```http://localhost:28080```<br/>
-后台地址:```http://localhost:28080/admin```<br/>
-默认账密：admin 123456<br/>
-
-mac上运行run.sh脚本时报错,可以参考一下这篇文章：[Docker on Mac上的Remote API 远程控制](https://github.com/ZHENFENG13/My-Blog/wiki/Docker-on-Mac%E4%B8%8A%E7%9A%84Remote-API-%E8%BF%9C%E7%A8%8B%E6%8E%A7%E5%88%B6)
-
-# 标题：基础环境
+# 0x05 基础环境
 
 # 依赖环境
 
@@ -174,7 +143,7 @@ mac上运行run.sh脚本时报错,可以参考一下这篇文章：[Docker on Ma
 注意8.0以上版本，需要修改代码驱动类
 
 
-# 标题：springboot环境下的运行
+# 0x06 Springboot环境下的运行
 如果你并没有安装docker的相关环境，本项目也是可以作为普通的springboot项目来运行的，需要做如下修改：
 
 1、pom.xml文件修改
@@ -261,6 +230,25 @@ spring.datasource.maxActive=100
 spring.datasource.url=jdbc:mysql://数据库地址:端口号/数据库名称?useSSL=false&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&autoReconnect=true
 ```
 
+这里还需要注意，如果使用的是mysql 8.0以上的版本，需要讲jdbc访问类更换。
+
+```
+pom.xml：
+
+         <dependency>
+             <groupId>mysql</groupId>
+             <artifactId>mysql-connector-java</artifactId>
+-            <scope>runtime</scope>
++            <version>8.0.15</version>
+         </dependency>
+
+application-default.properties：
+
+-   spring.datasource.driverClassName=com.mysql.jdbc.Driver
++   spring.datasource.driverClassName=com.mysql.cj.jdbc.Driver
+```
+
+
 3、将数据导入到mysql数据库中
 
 在mysql文件夹下有schema.sql文件，直接运行即可。
@@ -273,17 +261,21 @@ mvn clean install -Dmaven.test.skip=true
 
 5、项目运行
 
+如果是使用项目的方式，直接运行即可。
+
+
 在target目录下会生成一个jar包文件(如my-blog-3.1.1-SNAPSHOT.jar)，执行如下命令：
 ```
 java -jar my-blog-3.1.1-SNAPSHOT.jar
 ```
 即可启动web浏览器进行访问，端口默认为8080。
 
+
 6、新增了启动脚本
 
 sh my-blog.sh start
 
-# 标题：开发环境下运行代码
+# 0x06 开发环境下运行代码
 # 下载代码
 
 ```
@@ -291,8 +283,9 @@ git clone https://github.com/ZHENFENG13/My-Blog.git
 ```
 
 # 导入到IDE
+如果你使用的是IntelliJ IDEA，那么需要选择Open项目而不是Import Project。
 
-此项目为标准的maven工程，确保你已经安装了maven，如果你暂时没有安装docker环境的话，可以参照[非docker环境运行My Blog](https://github.com/ZHENFENG13/My-Blog/wiki/3-%E9%9D%9Edocker%E7%8E%AF%E5%A2%83%E8%BF%90%E8%A1%8CMy-Blog)中提到的点进行修改，即可作为普通的maven项目来运行，如果你已经安装了docker环境，可以通过```sh run.sh```来启动项目。
+此项目为标准的maven工程，确保你已经安装了maven，即可作为普通的maven项目来运行。
 
 # 数据库初始化
 
